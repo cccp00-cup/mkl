@@ -1,0 +1,184 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DivinationSharp.ViewModels"
+             x:Class="DivinationSharp.Views.TarotView"
+             x:DataType="vm:TarotViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="20" Margin="20">
+      <TextBlock Text="🔮 塔罗占卜" 
+                 FontSize="24" 
+                 FontWeight="600" 
+                 HorizontalAlignment="Center"
+                 Foreground="#1D1D1F"/>
+
+      <!-- 牌阵选择 - macOS 风格卡片 -->
+      <Border Classes="MacOSCard">
+        <StackPanel Spacing="12">
+          <TextBlock Text="选择牌阵" 
+                     FontSize="16" 
+                     FontWeight="600"
+                     Foreground="#1D1D1F"/>
+          <ComboBox SelectedIndex="{Binding SelectedSpread}" 
+                    HorizontalAlignment="Stretch"
+                    Classes="MacOSCombo">
+            <ComboBoxItem Content="单张牌 - 快速指引"/>
+            <ComboBoxItem Content="三张牌 - 过去、现在、未来"/>
+            <ComboBoxItem Content="凯尔特十字 - 深度解析"/>
+            <ComboBoxItem Content="关系牌阵 - 感情分析"/>
+            <ComboBoxItem Content="事业牌阵 - 职业发展"/>
+          </ComboBox>
+        </StackPanel>
+      </Border>
+
+      <!-- 领域选择 - macOS 风格卡片 -->
+      <Border Classes="MacOSCard">
+        <StackPanel Spacing="12">
+          <TextBlock Text="占卜领域" 
+                     FontSize="16" 
+                     FontWeight="600"
+                     Foreground="#1D1D1F"/>
+          <ComboBox ItemsSource="{Binding DomainTypes}"
+                    SelectedItem="{Binding SelectedDomain}"
+                    HorizontalAlignment="Stretch"
+                    Classes="MacOSCombo"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 抽牌按钮 - macOS 风格 -->
+      <Button Command="{Binding DrawCardsCommand}"
+              HorizontalAlignment="Center"
+              Classes="MacOSButton">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <TextBlock Text="🎴"/>
+          <TextBlock Text="开始抽牌"/>
+        </StackPanel>
+      </Button>
+
+      <!-- 加载状态 -->
+      <Grid IsVisible="{Binding IsLoading}"
+            HorizontalAlignment="Center">
+        <StackPanel Spacing="12">
+          <ProgressBar IsIndeterminate="True" Width="40" Height="40"/>
+          <TextBlock Text="正在洗牌抽牌..." 
+                     FontSize="14" 
+                     Foreground="#666"/>
+        </StackPanel>
+      </Grid>
+
+      <!-- 抽到的牌 - macOS 风格 -->
+      <ItemsControl ItemsSource="{Binding Cards}" 
+                    IsVisible="{Binding HasResult}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel HorizontalAlignment="Center"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:TarotCardViewModel">
+            <Border Background="{Binding IsUpright, Converter={StaticResource BoolToBrushConverter}, ConverterParameter='#E8F5E9|#FFEBEE'}"
+                    Padding="15"
+                    Margin="8"
+                    CornerRadius="12"
+                    BorderBrush="{Binding IsUpright, Converter={StaticResource BoolToBrushConverter}, ConverterParameter='#4CAF50|#F44336'}"
+                    BorderThickness="2"
+                    Width="280"
+                    BoxShadow="0 2 8 0 #20000000">
+              <StackPanel Spacing="8">
+                <!-- 牌名和位置 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                  <TextBlock Text="{Binding Name}" 
+                             FontWeight="600" 
+                             FontSize="18"
+                             Foreground="#1D1D1F"/>
+                  <Border Background="{Binding IsUpright, Converter={StaticResource BoolToBrushConverter}, ConverterParameter='#4CAF50|#F44336'}"
+                          Padding="8,2"
+                          CornerRadius="4">
+                    <TextBlock Text="{Binding PositionText}"
+                               Foreground="White"
+                               FontSize="12"
+                               FontWeight="600"/>
+                  </Border>
+                </StackPanel>
+
+                <!-- 位置说明 -->
+                <TextBlock Text="{Binding Position}"
+                           HorizontalAlignment="Center"
+                           FontSize="12"
+                           Foreground="#666"/>
+
+                <!-- 元素信息 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8">
+                  <TextBlock Text="{Binding Element, StringFormat='元素: {0}'}" 
+                             FontSize="11" 
+                             Foreground="#888"/>
+                  <TextBlock Text="{Binding Planet, StringFormat='行星: {0}'}" 
+                             FontSize="11" 
+                             Foreground="#888"/>
+                </StackPanel>
+
+                <!-- 关键词 -->
+                <Border Background="#FFF9C4" 
+                        Padding="8" 
+                        CornerRadius="6">
+                  <TextBlock Text="{Binding Keywords, StringFormat='关键词: {0}'}"
+                             FontSize="12"
+                             TextWrapping="Wrap"
+                             Foreground="#F57F17"/>
+                </Border>
+
+                <!-- 领域解读 -->
+                <Border Background="#E3F2FD" 
+                        Padding="10" 
+                        CornerRadius="6">
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="解读" 
+                               FontWeight="600" 
+                               FontSize="13" 
+                               Foreground="#1565C0"/>
+                    <TextBlock Text="{Binding DomainReading}"
+                               TextWrapping="Wrap"
+                               FontSize="12"
+                               LineHeight="20"/>
+                  </StackPanel>
+                </Border>
+
+                <!-- 建议 -->
+                <Border Background="#F3E5F5" 
+                        Padding="10" 
+                        CornerRadius="6">
+                  <StackPanel Spacing="5">
+                    <TextBlock Text="💡 建议" 
+                               FontWeight="600" 
+                               FontSize="13" 
+                               Foreground="#7B1FA2"/>
+                    <TextBlock Text="{Binding Advice}"
+                               TextWrapping="Wrap"
+                               FontSize="12"
+                               Foreground="#6A1B9A"
+                               LineHeight="20"/>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- 综合解读 - macOS 风格卡片 -->
+      <Border Classes="MacOSCard" 
+              Background="#FFF8E1"
+              IsVisible="{Binding HasResult}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="📜 综合解读" 
+                     FontSize="18" 
+                     FontWeight="600" 
+                     Foreground="#E65100"/>
+          <TextBlock Text="{Binding ReadingResult}"
+                     TextWrapping="Wrap"
+                     FontSize="14"
+                     LineHeight="24"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

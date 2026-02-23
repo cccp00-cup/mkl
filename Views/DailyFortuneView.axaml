@@ -1,0 +1,162 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DivinationSharp.ViewModels"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="DivinationSharp.Views.DailyFortuneView"
+             x:DataType="vm:DailyFortuneViewModel">
+
+  <Grid RowDefinitions="Auto,*">
+    <!-- 刷新按钮 - macOS 风格 -->
+    <Button Grid.Row="0"
+            Command="{Binding RefreshCommand}"
+            HorizontalAlignment="Right"
+            Margin="0,0,0,20"
+            Classes="MacOSButton">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="🔄"/>
+        <TextBlock Text="刷新运势"/>
+      </StackPanel>
+    </Button>
+
+    <!-- 内容区域 -->
+    <Grid Grid.Row="1" IsVisible="{Binding !IsLoading}">
+      <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,*">
+        <!-- 今日运势卡片 - macOS 风格 -->
+        <Border Grid.Row="0" Grid.Column="0"
+                Classes="MacOSCard"
+                Margin="0,0,15,15">
+          <StackPanel Spacing="15">
+            <TextBlock Text="📅 今日运势"
+                      FontSize="18"
+                      FontWeight="600"
+                      Foreground="#1D1D1F"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="星座："
+                        FontSize="14"
+                        Foreground="#666"/>
+              <TextBlock Text="{Binding ZodiacName}"
+                        FontSize="16"
+                        FontWeight="600"
+                        Foreground="#0A84FF"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="综合运势："
+                        FontSize="14"
+                        Foreground="#666"/>
+              <TextBlock Text="{Binding StarRating}"
+                        FontSize="20"
+                        Foreground="#FFD700"/>
+            </StackPanel>
+            <TextBlock Text="{Binding FortuneText}"
+                      FontSize="14"
+                      Foreground="#333"
+                      TextWrapping="Wrap"
+                      LineHeight="22"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 塔罗指引卡片 - macOS 风格 -->
+        <Border Grid.Row="0" Grid.Column="1"
+                Classes="MacOSCard"
+                Margin="15,0,0,15">
+          <StackPanel Spacing="15">
+            <TextBlock Text="🔮 塔罗指引"
+                      FontSize="18"
+                      FontWeight="600"
+                      Foreground="#1D1D1F"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="{Binding TarotCardName}"
+                        FontSize="16"
+                        FontWeight="600"
+                        Foreground="#8B5CF6"/>
+              <Border Background="#10B981"
+                      CornerRadius="4"
+                      Padding="8,4">
+                <TextBlock Text="{Binding TarotCardPosition}"
+                          FontSize="12"
+                          Foreground="White"/>
+              </Border>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+              <TextBlock Text="关键词："
+                        FontSize="14"
+                        Foreground="#666"/>
+              <TextBlock Text="{Binding TarotKeywords}"
+                        FontSize="14"
+                        Foreground="#333"/>
+            </StackPanel>
+            <TextBlock Text="{Binding TarotMeaning}"
+                      FontSize="14"
+                      Foreground="#333"
+                      TextWrapping="Wrap"
+                      LineHeight="22"/>
+          </StackPanel>
+        </Border>
+
+        <!-- 幸运信息卡片 - macOS 风格 -->
+        <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                Classes="MacOSCard"
+                Margin="0,15,0,0">
+          <StackPanel Spacing="15">
+            <TextBlock Text="🍀 幸运信息"
+                      FontSize="18"
+                      FontWeight="600"
+                      Foreground="#1D1D1F"/>
+            <Grid ColumnDefinitions="*,*,*">
+              <StackPanel Grid.Column="0" Spacing="8">
+                <TextBlock Text="幸运数字"
+                          FontSize="14"
+                          Foreground="#666"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding LuckyNumbers}"
+                          FontSize="24"
+                          FontWeight="600"
+                          Foreground="#0A84FF"
+                          HorizontalAlignment="Center"/>
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="8">
+                <TextBlock Text="幸运颜色"
+                          FontSize="14"
+                          Foreground="#666"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding LuckyColor}"
+                          FontSize="24"
+                          FontWeight="600"
+                          Foreground="#10B981"
+                          HorizontalAlignment="Center"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Spacing="8">
+                <TextBlock Text="幸运方位"
+                          FontSize="14"
+                          Foreground="#666"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="{Binding LuckyDirection}"
+                          FontSize="24"
+                          FontWeight="600"
+                          Foreground="#F59E0B"
+                          HorizontalAlignment="Center"/>
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- 加载动画 - macOS 风格 -->
+    <Grid Grid.Row="1"
+          IsVisible="{Binding IsLoading}"
+          VerticalAlignment="Center"
+          HorizontalAlignment="Center">
+      <StackPanel Spacing="20">
+        <ProgressBar IsIndeterminate="True"
+                    Width="40"
+                    Height="40"/>
+        <TextBlock Text="正在为您测算今日运势..."
+                  FontSize="16"
+                  Foreground="#666"/>
+      </StackPanel>
+    </Grid>
+  </Grid>
+</UserControl>

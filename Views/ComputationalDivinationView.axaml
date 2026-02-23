@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DivinationSharp.ViewModels"
+             x:Class="DivinationSharp.Views.ComputationalDivinationView"
+             x:DataType="vm:ComputationalDivinationViewModel">
+  <ScrollViewer>
+    <StackPanel Spacing="20" Margin="20">
+      <TextBlock Text="🔢 计算型占卜" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center"/>
+      <TextBlock Text="基于确定性数学计算的占卜推演，相同输入将产生相同结果"
+                 FontSize="12"
+                 Foreground="#666"
+                 HorizontalAlignment="Center"
+                 TextWrapping="Wrap"/>
+
+      <!-- 占卜方法选择 -->
+      <Border Background="#F8F8F8" Padding="15" CornerRadius="8">
+        <StackPanel Spacing="10">
+          <TextBlock Text="选择占卜方法" FontSize="16" FontWeight="Bold"/>
+          <ComboBox ItemsSource="{Binding Methods}"
+                    SelectedIndex="{Binding SelectedMethod}"
+                    HorizontalAlignment="Stretch"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 问题输入 -->
+      <Border Background="#F8F8F8" Padding="15" CornerRadius="8">
+        <StackPanel Spacing="10">
+          <TextBlock Text="占卜问题" FontSize="16" FontWeight="Bold"/>
+          <TextBox Text="{Binding Query}"
+                   Watermark="请输入您想要占卜的问题..."
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   Height="80"/>
+          <TextBlock Text="提示：相同的问题和时间将产生相同的计算结果"
+                     FontSize="11"
+                     Foreground="#888"
+                     FontStyle="Italic"/>
+        </StackPanel>
+      </Border>
+
+      <!-- 计算按钮 -->
+      <Button Content="🧮 开始计算推演"
+              Command="{Binding DivinateCommand}"
+              HorizontalAlignment="Center"
+              Padding="40,12"
+              FontSize="16"
+              FontWeight="Bold"/>
+
+      <!-- 加载状态 -->
+      <TextBlock Text="正在进行数学计算..."
+                 IsVisible="{Binding IsLoading}"
+                 HorizontalAlignment="Center"
+                 FontStyle="Italic"/>
+
+      <!-- 易经结果显示 -->
+      <StackPanel IsVisible="{Binding HexagramName, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                  Spacing="15">
+        <Border Background="#FFF3E0" Padding="20" CornerRadius="8">
+          <StackPanel Spacing="10">
+            <TextBlock Text="📜 卦象结果" FontSize="18" FontWeight="Bold" Foreground="#E65100"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="20">
+              <TextBlock Text="{Binding HexagramSymbol}" FontSize="48"/>
+              <StackPanel>
+                <TextBlock Text="{Binding HexagramName}" FontSize="24" FontWeight="Bold"/>
+                <TextBlock Text="{Binding HexagramText}"
+                           TextWrapping="Wrap"
+                           FontSize="14"
+                           Foreground="#666"/>
+              </StackPanel>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+
+      <!-- 塔罗结果显示 -->
+      <ItemsControl ItemsSource="{Binding TarotCards}"
+                    IsVisible="{Binding TarotCards.Count, Converter={x:Static ObjectConverters.IsNotNull}}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel HorizontalAlignment="Center"/>
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:TarotCardViewModel">
+            <Border Background="{Binding IsUpright, Converter={StaticResource BoolToBrushConverter}, ConverterParameter='#E8F5E9|#FFEBEE'}"
+                    Padding="15"
+                    Margin="8"
+                    CornerRadius="12"
+                    BorderBrush="{Binding IsUpright, Converter={StaticResource BoolToBrushConverter}, ConverterParameter='#4CAF50|#F44336'}"
+                    BorderThickness="2"
+                    Width="260">
+              <StackPanel Spacing="8">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+                  <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
+                  <Border Background="{Binding IsUpright, Converter={StaticResource BoolToBrushConverter}, ConverterParameter='#4CAF50|#F44336'}"
+                          Padding="6,2"
+                          CornerRadius="4">
+                    <TextBlock Text="{Binding PositionText}"
+                               Foreground="White"
+                               FontSize="11"
+                               FontWeight="Bold"/>
+                  </Border>
+                </StackPanel>
+                <TextBlock Text="{Binding Position}"
+                           HorizontalAlignment="Center"
+                           FontSize="11"
+                           Foreground="#666"/>
+                <TextBlock Text="{Binding Keywords}"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Foreground="#F57F17"/>
+                <TextBlock Text="{Binding Meaning}"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           LineHeight="18"/>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <!-- 详细结果文本 -->
+      <Border Background="#E8F5E9" Padding="20" CornerRadius="8" IsVisible="{Binding HasResult}">
+        <StackPanel Spacing="10">
+          <TextBlock Text="📊 计算结果详情" FontSize="18" FontWeight="Bold" Foreground="#2E7D32"/>
+          <TextBlock Text="{Binding Result}"
+                     TextWrapping="Wrap"
+                     FontSize="14"
+                     LineHeight="22"
+                     FontFamily="Consolas, monospace"/>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

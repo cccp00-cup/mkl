@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DivinationSharp.ViewModels"
+             x:Class="DivinationSharp.Views.BaziView"
+             x:DataType="vm:BaziViewModel">
+  <StackPanel Spacing="20">
+    <!-- 标题 -->
+    <TextBlock Text="请输入出生信息" 
+               FontSize="20" 
+               FontWeight="600"
+               Foreground="#1D1D1F"/>
+    
+    <!-- 输入表单 - macOS 风格卡片 -->
+    <Border Classes="MacOSCard">
+      <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Grid.Column="0" 
+                   Text="年份:" 
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Foreground="#666"/>
+        <NumericUpDown Grid.Row="0" Grid.Column="1" 
+                       Value="{Binding Year}" 
+                       Minimum="1900" 
+                       Maximum="2025"
+                       Classes="MacOSInput"
+                       HorizontalAlignment="Stretch"/>
+        
+        <TextBlock Grid.Row="1" Grid.Column="0" 
+                   Text="月份:" 
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Foreground="#666"/>
+        <NumericUpDown Grid.Row="1" Grid.Column="1" 
+                       Value="{Binding Month}" 
+                       Minimum="1" 
+                       Maximum="12"
+                       Classes="MacOSInput"
+                       HorizontalAlignment="Stretch"/>
+        
+        <TextBlock Grid.Row="2" Grid.Column="0" 
+                   Text="日期:" 
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Foreground="#666"/>
+        <NumericUpDown Grid.Row="2" Grid.Column="1" 
+                       Value="{Binding Day}" 
+                       Minimum="1" 
+                       Maximum="31"
+                       Classes="MacOSInput"
+                       HorizontalAlignment="Stretch"/>
+        
+        <TextBlock Grid.Row="3" Grid.Column="0" 
+                   Text="小时:" 
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Foreground="#666"/>
+        <NumericUpDown Grid.Row="3" Grid.Column="1" 
+                       Value="{Binding Hour}" 
+                       Minimum="0" 
+                       Maximum="23"
+                       Classes="MacOSInput"
+                       HorizontalAlignment="Stretch"/>
+        
+        <TextBlock Grid.Row="4" Grid.Column="0" 
+                   Text="分钟:" 
+                   VerticalAlignment="Center"
+                   FontSize="14"
+                   Foreground="#666"/>
+        <NumericUpDown Grid.Row="4" Grid.Column="1" 
+                       Value="{Binding Minute}" 
+                       Minimum="0" 
+                       Maximum="59"
+                       Classes="MacOSInput"
+                       HorizontalAlignment="Stretch"/>
+      </Grid>
+    </Border>
+    
+    <!-- 计算按钮 - macOS 风格 -->
+    <Button Command="{Binding CalculateCommand}" 
+            HorizontalAlignment="Center"
+            Classes="MacOSButton">
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="🔮"/>
+        <TextBlock Text="计算八字"/>
+      </StackPanel>
+    </Button>
+    
+    <!-- 加载状态 -->
+    <Grid IsVisible="{Binding IsLoading}"
+          HorizontalAlignment="Center">
+      <StackPanel Spacing="12">
+        <ProgressBar IsIndeterminate="True" Width="40" Height="40"/>
+        <TextBlock Text="正在计算八字..." 
+                   FontSize="14" 
+                   Foreground="#666"/>
+      </StackPanel>
+    </Grid>
+    
+    <!-- 结果显示 - macOS 风格卡片 -->
+    <Border Classes="MacOSCard" 
+            IsVisible="{Binding HasResult}"
+            Background="#F0F9FF">
+      <StackPanel Spacing="16">
+        <TextBlock Text="📜 八字排盘结果" 
+                   FontSize="18" 
+                   FontWeight="600"
+                   Foreground="#1D1D1F"/>
+        
+        <TextBlock Text="{Binding YearPillar}" 
+                   FontSize="16"
+                   Foreground="#0A84FF"
+                   FontWeight="500"/>
+        
+        <TextBlock Text="{Binding FortuneReading}" 
+                   TextWrapping="Wrap"
+                   FontSize="14"
+                   Foreground="#333"
+                   LineHeight="22"/>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>
